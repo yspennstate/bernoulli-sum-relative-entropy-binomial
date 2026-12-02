@@ -1,0 +1,331 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Ent}{Ent}
+
+\title[Relative entropy of a Bernoulli sum to a binomial]{Convexity of the relative entropy of a Bernoulli sum to a binomial law}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{94A17, 60E15, 60G55}
+\keywords{Shepp--Olkin conjecture, relative entropy, Poisson binomial distribution, determinantal point processes}
+
+\begin{document}
+\begin{abstract}
+Let $X$ be a sum of independent Bernoulli variables. We show that the relative entropy of the law of $X$ to any
+binomial law with the same number of trials is a convex function of the success probabilities, strictly convex at
+interior points where the probabilities are not all equal. Equivalently, the entropy of the exchangeable lift of $X$
+is concave. The proof combines the transport inequality of Hillion and Johnson from their proof of the Shepp--Olkin
+conjecture with Newton's inequalities. As an application, the entropy of a determinantal point process on the cyclic
+group of order three is concave on the family of Hermitian circulant kernels. On the cyclic group of order five the
+analogous statement fails, by a computer-checked example, and the case of order four remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $B_1,\dots,B_n$ be independent Bernoulli variables with $\Pr(B_i=1)=p_i$, and let $X=B_1+\dots+B_n$. Shepp and
+Olkin~\cite{SO81} conjectured that the Shannon entropy $H(X)$ is a concave function of $p=(p_1,\dots,p_n)$ on $[0,1]^n$.
+Hillion~\cite{Hi12} proved concavity along paths on which each $p_i$ is either constant or equal to the parameter $t$, and
+Hillion and Johnson proved the conjecture~\cite{HJ17}, by a discrete transport argument developed in~\cite{HJ16}. Wang~\cite{Wang26} determined
+the exact range of R\'enyi and Tsallis orders for which the same concavity holds.
+
+Here we compare the law of $X$ with a binomial law. For $q\in(0,1)$ write $f_k=\Pr(X=k)$ and
+$r_k=\binom nk q^k(1-q)^{n-k}$, and let
+\[
+D_q(p)=\sum_{k=0}^n f_k\log\frac{f_k}{r_k}
+\]
+be the relative entropy of the law of $X$ to $\Bin(n,q)$. Yu~\cite{Yu} used relative log-concavity to find the binomial law
+closest to $X$ in relative entropy; the question here is how $D_q$ depends on $p$.
+
+\begin{theorem}\label{thm:A}
+For every $n\ge1$ and $q\in(0,1)$, the function $D_q$ is convex on $[0,1]^n$. Let $p\in(0,1)^n$ and $v\in\mathbb R^n$,
+$v\ne0$. If the $p_i$ are not all equal, then the second derivative of $D_q$ at $p$ in the direction $v$ is strictly
+positive. If $p_i=c$ for every $i$, it equals $(v_1+\dots+v_n)^2/(nc(1-c))$.
+\end{theorem}
+
+So the Hessian of $D_q$ is positive definite at every interior point off the diagonal, and on the diagonal it has rank
+one. The function $D_q$ depends on $q$ only through an affine function of $p$ (see Remark~\ref{rem:lift}), so the
+statement for one $q$ gives it for all.
+
+The proof follows the Hillion--Johnson argument for the entropy. The difference is the coefficient of the transport
+term: for the relative entropy it is $A_k-\beta_k$ rather than $A_k$ (notation of Section~2), and Newton's inequalities
+place it between $0$ and $A_k$, so the local estimate applies whatever the sign of $h_k$.
+
+Section~\ref{sec:dpp} applies Theorem~\ref{thm:A} to determinantal point processes. Lyons conjectured that the entropy
+of a determinantal probability measure is midpoint concave in its kernel \cite[Conjecture~9.2]{Ly03}, \cite[Conjecture~2.6]{Ly14}. On a two-point ground set it holds~\cite{Sh26}; that paper also computes the second variation of
+the entropy on any finite ground set, but it does not settle three points.
+A counterexample with commuting $5\times5$ kernels, diagonal in the Fourier basis of $\mathbb Z/5$, is recorded in
+\cite{Sra}; it was found and checked by computer. We show that on $\mathbb Z/3$ there is no counterexample of this kind
+(Corollary~\ref{cor:B}).
+
+\section{Notation and two inputs}
+
+Fix an interior point $p\in(0,1)^n$ and a direction $v\in\mathbb R^n$, and put $p(t)=p+tv$. All derivatives are taken
+in $t$ at $t=0$. For $i\ne j$ let $f^{(i)}_k$ and $f^{(i,j)}_k$ be the probabilities that the sum with $B_i$ removed,
+or with $B_i$ and $B_j$ removed, equals $k$. Following~\cite{HJ16,HJ17} set
+\[
+g_k=\sum_i v_i f^{(i)}_k,\qquad h_k=\sum_{i\ne j} v_iv_j f^{(i,j)}_k ,
+\]
+the second sum over ordered pairs, with all sequences equal to zero outside their natural range. Since $f$ is
+multilinear in $p$, and $\partial f/\partial p_i$ is $f^{(i)}$ convolved with $(-1,1)$,
+\begin{equation}\label{eq:deriv}
+f_k'=g_{k-1}-g_k,\qquad f_k''=h_k-2h_{k-1}+h_{k-2}.
+\end{equation}
+For $0\le k\le n-2$ put
+\[
+\Delta_k=f_{k+1}^2-f_kf_{k+2},\qquad A_k=\log\frac{f_{k+1}^2}{f_kf_{k+2}},\qquad
+\beta_k=\log\frac{\binom n{k+1}^2}{\binom nk\binom n{k+2}} .
+\]
+Every $f_k$ is positive at an interior point, and $\beta_k=\log\frac{(k+2)(n-k)}{(k+1)(n-k-1)}>0$.
+
+\begin{proposition}[{Hillion--Johnson \cite[Proposition~2.4]{HJ17}; see also \cite[Proposition~2.1]{Wang26}}]\label{prop:HJ}
+For $0\le k\le n-2$,
+\[
+h_k\,\Delta_k\le 2f_{k+1}g_kg_{k+1}-f_{k+2}g_k^2-f_kg_{k+1}^2 .
+\]
+\end{proposition}
+
+\begin{lemma}\label{lem:newton}
+For $0\le k\le n-2$ we have $A_k\ge \beta_k$, and $A_k>\beta_k$ unless $p_1=\dots=p_n$. In particular $\Delta_k>0$.
+\end{lemma}
+
+\begin{proof}
+Put $x_i=p_i/(1-p_i)>0$. Then $f_k=\prod_i(1-p_i)\,e_k(x)$, where $e_k$ is the elementary symmetric polynomial.
+Newton's inequalities~\cite{HLP} give $E_{k+1}^2\ge E_kE_{k+2}$ for $E_k=e_k(x)/\binom nk$, with equality only when all $x_i$
+are equal. Taking logarithms gives $A_k\ge \beta_k$, with the stated equality case, and $A_k\ge \beta_k>0$ gives $\Delta_k>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:formula}
+\[
+D_q''=\sum_{k=0}^n\frac{(g_{k-1}-g_k)^2}{f_k}+\sum_{k=0}^{n-2}h_k\,(\beta_k-A_k).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\log r_k=\log\binom nk+k\log\frac q{1-q}+n\log(1-q)$ and $\sum_k kf_k=\sum_ip_i$ is affine in $t$,
+\[
+D_q''=\Bigl(\sum_k f_k\log f_k\Bigr)''-\Bigl(\sum_k f_k\log\tbinom nk\Bigr)''
+=\sum_k\frac{(f_k')^2}{f_k}+\sum_k f_k''\log\frac{f_k}{\binom nk},
+\]
+using $\sum_kf_k''=0$. Insert \eqref{eq:deriv} and sum by parts in the second sum: with $a_k=\log(f_k/\binom nk)$,
+$\sum_kf_k''a_k=\sum_kh_k(a_k-2a_{k+1}+a_{k+2})=\sum_kh_k(\beta_k-A_k)$.
+\end{proof}
+
+The next lemma is the local estimate. With $\lambda=A_k/\Delta_k$, combined with Proposition~\ref{prop:HJ}, it gives the
+termwise inequality
+\[
+-h_kA_k+\frac{g_k^2}{f_k}-\frac{2g_kg_{k+1}}{f_{k+1}}+\frac{g_{k+1}^2}{f_{k+2}}\ge0
+\]
+on which the proof of Hillion and Johnson rests~\cite[Proposition~3.1]{HJ17}; it is
+also the Shannon case of the local estimate in~\cite[Section~3]{Wang26}. We include a short proof.
+
+\begin{lemma}\label{lem:local}
+Let $a,b,c>0$ with $b^2>ac$, and let $0\le\lambda\le\log\bigl(b^2/(ac)\bigr)/(b^2-ac)$. Then the quadratic form
+\[
+Q_\lambda(x,y)=\frac{x^2}a-\frac{2xy}b+\frac{y^2}c+\lambda\bigl(cx^2-2bxy+ay^2\bigr)
+\]
+is positive definite.
+\end{lemma}
+
+\begin{proof}
+The diagonal coefficients are positive, and
+\[
+\Bigl(\frac1a+\lambda c\Bigr)\Bigl(\frac1c+\lambda a\Bigr)-\Bigl(\frac1b+\lambda b\Bigr)^2
+=(b^2-ac)\Bigl(\frac1{ab^2c}-\lambda^2\Bigr).
+\]
+Put $u=b^2/(ac)>1$. For $w>1$ the function $w-w^{-1}-2\log w$ vanishes at $w=1$ and has derivative $(1-w^{-1})^2>0$,
+so $\log u<\sqrt u-1/\sqrt u$. Hence
+$\lambda\le\frac{\log u}{ac(u-1)}<\frac1{ac\sqrt u}=\frac1{b\sqrt{ac}}$, and the determinant is positive.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A}}
+
+Expanding the squares and collecting the terms in $g_k$ and $g_{k+1}$,
+\[
+\sum_{k=0}^n\frac{(g_{k-1}-g_k)^2}{f_k}=\frac{g_0^2}{f_1}+\frac{g_{n-1}^2}{f_{n-1}}
++\sum_{k=0}^{n-2}\Bigl(\frac{g_k^2}{f_k}-\frac{2g_kg_{k+1}}{f_{k+1}}+\frac{g_{k+1}^2}{f_{k+2}}\Bigr).
+\]
+(For $n=1$ the last sum is empty and the two boundary terms are $g_0^2/f_1$ and $g_0^2/f_0$.) By
+Lemma~\ref{lem:newton}, $\beta_k-A_k\le0$, so multiplying Proposition~\ref{prop:HJ} by $(\beta_k-A_k)/\Delta_k$ reverses it:
+\[
+h_k(\beta_k-A_k)\ge\lambda_k\bigl(f_{k+2}g_k^2-2f_{k+1}g_kg_{k+1}+f_kg_{k+1}^2\bigr),\qquad
+\lambda_k=\frac{A_k-\beta_k}{\Delta_k}.
+\]
+Lemma~\ref{lem:formula} then gives
+\begin{equation}\label{eq:lower}
+D_q''\ge\frac{g_0^2}{f_1}+\frac{g_{n-1}^2}{f_{n-1}}+\sum_{k=0}^{n-2}Q_{\lambda_k}(g_k,g_{k+1}),
+\end{equation}
+with $Q_\lambda$ formed from $a=f_k$, $b=f_{k+1}$, $c=f_{k+2}$. Since $\beta_k>0$ we have $0\le\lambda_k\le A_k/\Delta_k$,
+which is the range in Lemma~\ref{lem:local}. So every term on the right of \eqref{eq:lower} is nonnegative and
+$D_q''\ge0$ at every interior point in every direction. The function $D_q$ is continuous on $[0,1]^n$ (each $r_k$ is
+positive), so convexity on the open cube extends to the closed cube.
+
+\emph{Strict convexity.} Let $n\ge2$, $v\ne0$, and suppose the $p_i$ are not all equal. If $g_m\ne0$ for some $m$,
+then $g_m$ enters at least one of the forms $Q_{\lambda_k}$ (here $0\le m\le n-1$, since $f^{(i)}$ is the law of
+a sum of $n-1$ variables; $g_m$ is the first variable of $Q_{\lambda_m}$ when $m\le n-2$ and the second variable of
+$Q_{\lambda_{n-2}}$ when $m=n-1$), which is positive definite, so the right side of
+\eqref{eq:lower} is positive. If $g\equiv0$, then summing over $k$ gives $\sum_iv_i=\sum_kg_k=0$, since each $f^{(i)}$ sums to $1$. Hence
+\[
+\sum_kh_k=\Bigl(\sum_iv_i\Bigr)^2-\sum_iv_i^2=-\sum_iv_i^2<0 .
+\]
+With $g\equiv0$, Proposition~\ref{prop:HJ} gives $h_k\le0$ for every $k$, since $\Delta_k>0$ (Lemma~\ref{lem:newton}); so some $h_{k_0}<0$. By Lemma~\ref{lem:formula},
+$D_q''=\sum_k(-h_k)(A_k-\beta_k)$, a sum of nonnegative terms, and the term $k_0$ is positive by the strict case of
+Lemma~\ref{lem:newton}.
+
+\emph{The diagonal.} Let $p_i=c$ for all $i$. Then $f$ is the $\Bin(n,c)$ law, $A_k=\beta_k$, and Lemma~\ref{lem:formula}
+gives $D_q''=\sum_k(g_{k-1}-g_k)^2/f_k$. Every $f^{(i)}$ is the $\Bin(n-1,c)$ law $\rho$, so $g_k=s\rho_k$ with
+$s=\sum_iv_i$. Since $\frac{d}{dc}\binom nkc^k(1-c)^{n-k}=n(\rho_{k-1}-\rho_k)$ and the Fisher information of
+$\Bin(n,c)$ is $n/(c(1-c))$,
+\[
+D_q''=\frac{s^2}{n^2}\sum_k\frac{\bigl(\frac{d}{dc}f_k\bigr)^2}{f_k}=\frac{s^2}{nc(1-c)} .
+\]
+For $n=1$ the formula $D_q''=v_1^2(1/f_0+1/f_1)=v_1^2/(c(1-c))$ is the same statement. \qed
+
+\begin{remark}\label{rem:lift}
+Since $\mathbb E X=\sum_ip_i$,
+\[
+D_q(p)=-\Bigl[H(X)+\mathbb E\log\tbinom nX\Bigr]+\Bigl(\sum_ip_i\Bigr)\log\frac{1-q}q-n\log(1-q).
+\]
+The bracket is the entropy of the exchangeable lift of $X$: the law on subsets of $\{1,\dots,n\}$ that gives each
+$k$-subset the mass $f_k/\binom nk$. Theorem~\ref{thm:A} says that this entropy is concave in $p$. It does not
+follow from the Shepp--Olkin theorem by adding a concave term: the function $\mathbb E\log\binom nX$ is multi-affine in $p$; its Hessian
+has zero diagonal and off-diagonal entries $-\mathbb E\,\beta_{X^{(i,j)}}<0$, where $X^{(i,j)}=X-B_i-B_j$. So along
+$e_1-e_2$ it is strictly convex, and the two terms of the bracket pull in opposite directions.
+\end{remark}
+
+\section{Determinantal processes on three points}\label{sec:dpp}
+
+For a Hermitian matrix $K$ indexed by a finite set $E$ with spectrum in $[0,1]$, let $P^K$ be the determinantal
+probability measure on subsets of $E$ with $P^K(A\subseteq Y)=\det K_A$ for every $A\subseteq E$, and let
+$\Ent(P^K)=-\sum_{S\subseteq E}P^K(S)\log P^K(S)$. Let $F$ be the unitary Fourier matrix of $\mathbb Z/m$, with
+entries $F_{xy}=m^{-1/2}e^{2\pi ixy/m}$, and $F^*$ its conjugate transpose. The matrices $F\operatorname{diag}(\ell)F^*$
+with $\ell\in[0,1]^m$ are exactly the Hermitian circulant matrices with spectrum in $[0,1]$.
+
+\begin{corollary}\label{cor:B}
+The map $\ell\mapsto\Ent\bigl(P^{F\operatorname{diag}(\ell)F^*}\bigr)$ is concave on $[0,1]^3$. Its Hessian at an
+interior point $\ell$ is negative definite unless $\ell_0=\ell_1=\ell_2$.
+\end{corollary}
+
+\begin{proof}
+Let $K=F\operatorname{diag}(\ell)F^*$. Since $K_{xy}$ depends only on $x-y$, the law $P^K$ is invariant under the
+rotation $x\mapsto x+1$ of $\mathbb Z/3$. The rotations act transitively on the $k$-subsets of $\mathbb Z/3$ for each
+$k$, so given $|Y|=k$ the set $Y$ is uniform on the $\binom3k$ subsets of size $k$, and
+\[
+\Ent(P^K)=H(|Y|)+\mathbb E\log\tbinom3{|Y|}.
+\]
+The number of points of a determinantal process with Hermitian kernel is distributed as a sum of independent
+Bernoulli variables whose parameters are the eigenvalues of the kernel~\cite{HKPV06}; here these are
+$\ell_0,\ell_1,\ell_2$. By Remark~\ref{rem:lift} with $q=1/2$, $\Ent(P^K)=3\log2-D_{1/2}(\ell)$, and
+Theorem~\ref{thm:A} with $n=3$ gives both statements.
+\end{proof}
+
+\begin{remark}
+Lyons's conjecture concerns all pairs of kernels, not only commuting ones, and Corollary~\ref{cor:B} says nothing
+about non-commuting pairs on three points. On $\mathbb Z/5$ concavity fails already on the circulant family~\cite{Sra}. On
+$\mathbb Z/4$ the $2$-subsets fall into two rotation orbits, the four adjacent pairs and the two opposite pairs, and
+the reduction above does not apply. We do not know whether the circulant family on $\mathbb Z/4$ is concave.
+\end{remark}
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus
+Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+AI agents found the reduction behind Corollary~\ref{cor:B}, and a Codex agent (OpenAI) found the argument for
+Theorem~\ref{thm:A}. Claude Opus 5.5 agents (Anthropic), advised by Claude Fable 5.2, audited that argument, wrote the
+proofs and the paper, and checked each step of the proof numerically on random points and directions, together with
+the circulant entropy on $\mathbb Z/3$, $\mathbb Z/4$ and $\mathbb Z/5$. Two further Claude agents then read the
+whole proof independently of each other. The inputs taken from the literature are Proposition~\ref{prop:HJ},
+from~\cite{HJ17}, Newton's inequalities~\cite{HLP} and the Bernoulli decomposition of~\cite{HKPV06}. No formal proof
+assistant was used. These checks are not peer review. The author chose the problem, directed the work, treated the
+agents' output as unverified until it had been checked, and is responsible for the content of the paper and for
+decisions concerning its dissemination.
+
+\section*{Data availability}
+No data were generated. The two short scripts used for the numerical checks, one for the identities in the proof of
+Theorem~\ref{thm:A} and the case $\mathbb Z/3$, and one for the example on $\mathbb Z/5$, are in the public
+repository~\cite{Code}.
+
+\section*{Table of symbols}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.2\textwidth}p{0.56\textwidth}p{0.14\textwidth}}
+Symbol & Meaning & First used\\ \hline
+$B_i$, $p_i$, $n$ & independent Bernoulli variables, their success probabilities, their number & Section 1\\
+$X$, $f_k$ & the sum $B_1+\dots+B_n$ and $\Pr(X=k)$ & Section 1\\
+$q$, $r_k$ & the binomial parameter and $\binom nk q^k(1-q)^{n-k}$ & Section 1\\
+$D_q(p)$ & the relative entropy of the law of $X$ to $\Bin(n,q)$ & Section 1\\
+$H(\cdot)$ & Shannon entropy (natural logarithm) & Section 1\\
+$v$, $p(t)$ & a direction in $\mathbb R^n$ and the line $p+tv$; $'$ is $d/dt$ at $t=0$ & Section 2\\
+$f^{(i)}_k$, $f^{(i,j)}_k$ & the law of the sum with $B_i$, or $B_i$ and $B_j$, removed & Section 2\\
+$g_k$, $h_k$ & $\sum_iv_if^{(i)}_k$ and $\sum_{i\ne j}v_iv_jf^{(i,j)}_k$ & Section 2\\
+$\Delta_k$, $A_k$ & $f_{k+1}^2-f_kf_{k+2}$ and $\log\bigl(f_{k+1}^2/(f_kf_{k+2})\bigr)$ & Section 2\\
+$\beta_k$ & $\log\bigl(\binom n{k+1}^2/(\binom nk\binom n{k+2})\bigr)$ & Section 2\\
+$x_i$, $e_k$, $E_k$ & $p_i/(1-p_i)$, the elementary symmetric polynomial, $e_k/\binom nk$ & Lemma~\ref{lem:newton}\\
+$Q_\lambda$, $a,b,c$ & the quadratic form of Lemma~\ref{lem:local} and its coefficients & Lemma~\ref{lem:local}\\
+$\lambda_k$ & $(A_k-\beta_k)/\Delta_k$ & Section 3\\
+$K$, $P^K$, $\Ent$ & a kernel, its determinantal measure, the entropy of a measure on subsets & Section 4\\
+$F$, $\ell$ & the unitary Fourier matrix of $\mathbb Z/m$ and the spectrum of a circulant kernel & Section 4
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{HKPV06}
+\bibitem[Code]{Code} Y.~Shmalo, Scripts for the numerical checks, public repository, 2026,
+\url{https://github.com/yspennstate/bernoulli-sum-relative-entropy-binomial/tree/v1.0}.
+\bibitem[BF]{BrainFramework} Y.~Shmalo, Brain Framework, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\bibitem[MB]{MathBrainRepo} Y.~Shmalo, Math Brain: public snapshot, code and tests, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem[MBP]{MathBrainPaper} Y.~Shmalo, Math Brain: shared, auditable memory for multi-agent mathematical research,
+preprint, 2026; Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem[Hi12]{Hi12} E.~Hillion, Concavity of entropy along binomial convolutions, Electron. Commun. Probab. 17
+(2012), no.~4, 1--9.
+\bibitem[HJ16]{HJ16} E.~Hillion and O.~Johnson, Discrete versions of the transport equation and the Shepp--Olkin
+conjecture, Ann. Probab. 44 (2016), 276--306.
+\bibitem[HJ17]{HJ17} E.~Hillion and O.~Johnson, A proof of the Shepp--Olkin entropy concavity conjecture, Bernoulli 23
+(2017), no.~4B, 3638--3649, doi:10.3150/16-BEJ860, arXiv:1503.01570.
+\bibitem[HKPV06]{HKPV06} J.~B.~Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, Determinantal processes and independence,
+Probab. Surv. 3 (2006), 206--229.
+\bibitem[HLP]{HLP} G.~H.~Hardy, J.~E.~Littlewood and G.~P\'olya, Inequalities, 2nd ed., Cambridge University
+Press, 1952.
+\bibitem[Ly03]{Ly03} R.~Lyons, Determinantal probability measures, Publ. Math. Inst. Hautes \'Etudes Sci. 98 (2003),
+167--212.
+\bibitem[Ly14]{Ly14} R.~Lyons, Determinantal probability: basic properties and conjectures, in Proceedings of the
+International Congress of Mathematicians (Seoul, 2014), Vol.~IV, 137--161.
+\bibitem[Sh26]{Sh26} Y.~Shmalo, Concavity of the entropy of determinantal measures on two points, and the second
+variation in general, preprint, 2026; Zenodo, doi:10.5281/zenodo.24128836.
+\bibitem[SO81]{SO81} L.~A.~Shepp and I.~Olkin, Entropy of the sum of independent Bernoulli random variables and of the
+multinomial distribution, in Contributions to Probability, Academic Press, New York, 1981, 201--206.
+\bibitem[Sra]{Sra} S.~Sra (contributor), Commuting counterexamples to determinantal entropy concavity, entry
+lyons-dpp-entropy-concavity in the count-ex-machina collection, \url{https://github.com/suvrit/count-ex-machina/tree/main/counterexamples/lyons-dpp-entropy-concavity}, 2026.
+\bibitem[Wang26]{Wang26} H.~Wang, The sharp R\'enyi and Tsallis threshold in the Shepp--Olkin concavity problem,
+arXiv:2609.27433, 2026.
+\bibitem[Yu]{Yu} Y.~Yu, Relative log-concavity and a pair of triangle inequalities, Bernoulli 16 (2010), 459--470, doi:10.3150/09-BEJ216.
+\end{thebibliography}
+\end{document}
