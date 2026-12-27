@@ -1,5 +1,7 @@
 # Convexity of the relative entropy of a Bernoulli sum to a binomial law
 
+[Paper (PDF)](paper/main.pdf)
+
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
 Engineering, The Hebrew University of Jerusalem.
 
